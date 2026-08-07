@@ -1,0 +1,18 @@
+fastapi
+uvicorn
+pydantic
+email-validator
+python-multipart
+python-dotenv
+sentence-transformers
+numpy
+requests
+
+# Document processing (RAG document upload)
+PyMuPDF
+python-docx
+pytesseract
+Pillow
+
+# Gemini (cloud LLM option)
+google-genai

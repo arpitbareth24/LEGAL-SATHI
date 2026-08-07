@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Sathi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        background: #0d0d0d;
+        color: #eee;
+        min-height: 100vh;
+    }
+
+    .splash {
+        height: calc(100vh - 65px);
+        background: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f') no-repeat center center/cover;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.75);
+    }
+
+    .content {
+        position: relative;
+        z-index: 2;
+        padding: 0 24px;
+    }
+
+    .tagline {
+        font-size: 13px;
+        letter-spacing: 4px;
+        color: #d4af37;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+    }
+
+    .brand-title {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 100px;
+        letter-spacing: 4px;
+        color: #f4f1ea;
+        line-height: 1;
+        margin-bottom: 18px;
+    }
+
+    .brand-title span { color: #d4af37; }
+
+    .brand-sub {
+        font-size: 15px;
+        color: #999;
+        max-width: 460px;
+        margin: 0 auto 50px;
+        line-height: 1.7;
+    }
+
+    .btn-start {
+        display: inline-block;
+        padding: 18px 50px;
+        background: #d4af37;
+        color: #0d0d0d;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 1px;
+        border-radius: 3px;
+        border: 1px solid #d4af37;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-start:hover {
+        background: transparent;
+        color: #d4af37;
+    }
+
+    @media (max-width: 700px) {
+        .brand-title { font-size: 50px; letter-spacing: 2px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="ls-topbar" id="lsTopbar"></div>
+
+<div class="splash">
+    <div class="overlay"></div>
+    <div class="content">
+        <div class="tagline" data-i18n="home_tagline">AI-Powered Legal Assistant</div>
+        <div class="brand-title">LEGAL <span>SATHI</span></div>
+        <p class="brand-sub" data-i18n="home_sub">Describe your legal situation and get a clear, structured breakdown of the laws that apply to it.</p>
+        <a href="write.html" class="btn-start" data-i18n="btn_get_started">Get Started</a>
+    </div>
+</div>
+
+<script src="common.js"></script>
+<script>
+    if (requireAuth()) {
+        renderTopBar("lsTopbar");
+        applyTranslations();
+    }
+</script>
+
+</body>
+</html>

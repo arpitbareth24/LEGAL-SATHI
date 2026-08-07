@@ -1,0 +1,165 @@
+.ls-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    border-bottom: 1px solid #222;
+    position: relative;
+    z-index: 20;
+    background: #0d0d0d;
+}
+
+.ls-topbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #d4af37;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.ls-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ls-user-email {
+    font-size: 12.5px;
+    color: #888;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ls-logout-btn {
+    background: transparent;
+    border: 1px solid #333;
+    color: #999;
+    font-size: 12.5px;
+    padding: 8px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.2s;
+}
+
+.ls-logout-btn:hover {
+    color: #eee;
+    border-color: #555;
+}
+
+.ls-lang-toggle {
+    display: flex;
+    border: 1px solid #333;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.ls-lang-btn {
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 12px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.2s;
+}
+
+.ls-lang-btn.active {
+    background: #d4af37;
+    color: #0d0d0d;
+    font-weight: 600;
+}
+
+.ls-lang-btn:not(.active):hover {
+    color: #ccc;
+}
+
+.ls-history-wrap {
+    position: relative;
+}
+
+.ls-history-btn {
+    background: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    font-size: 12.5px;
+    padding: 8px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.2s;
+}
+
+.ls-history-btn:hover {
+    background: #d4af37;
+    color: #0d0d0d;
+}
+
+.ls-history-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    padding: 8px;
+}
+
+.ls-history-dropdown.open {
+    display: block;
+}
+
+.ls-history-empty {
+    padding: 20px 14px;
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+}
+
+.ls-history-item {
+    padding: 12px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid #222;
+}
+
+.ls-history-item:last-child { border-bottom: none; }
+
+.ls-history-item:hover {
+    background: #1f1f1f;
+}
+
+.ls-history-item-type {
+    font-size: 13px;
+    color: #d4af37;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.ls-history-item-preview {
+    font-size: 12.5px;
+    color: #bbb;
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+.ls-history-item-date {
+    font-size: 11px;
+    color: #666;
+}
+
+@media (max-width: 700px) {
+    .ls-topbar { padding: 14px 20px; }
+    .ls-user-email { display: none; }
+    .ls-history-dropdown { width: 260px; right: -10px; }
+}

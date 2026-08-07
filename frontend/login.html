@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Legal Sathi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        background: #0d0d0d;
+        color: #eee;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .wrap {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .brand {
+        text-align: center;
+        font-family: 'Playfair Display', serif;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #f4f1ea;
+        margin-bottom: 6px;
+    }
+
+    .brand span { color: #d4af37; }
+
+    .subtitle {
+        text-align: center;
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 40px;
+    }
+
+    .card {
+        background: #131313;
+        border: 1px solid #262626;
+        border-radius: 6px;
+        padding: 34px;
+    }
+
+    .tabs {
+        display: flex;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #262626;
+    }
+
+    .tab {
+        flex: 1;
+        text-align: center;
+        padding: 12px 0;
+        font-size: 14px;
+        color: #777;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: 0.2s;
+    }
+
+    .tab.active {
+        color: #d4af37;
+        border-bottom-color: #d4af37;
+    }
+
+    .form { display: none; }
+    .form.active { display: block; }
+
+    label {
+        display: block;
+        font-size: 12px;
+        color: #999;
+        margin-bottom: 8px;
+        margin-top: 18px;
+    }
+
+    label:first-of-type { margin-top: 0; }
+
+    input {
+        width: 100%;
+        padding: 13px 14px;
+        background: #1a1a1a;
+        border: 1px solid #333;
+        border-radius: 4px;
+        color: #eee;
+        font-size: 14px;
+        font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: #d4af37; }
+    input::placeholder { color: #555; }
+
+    .hint {
+        font-size: 11px;
+        color: #666;
+        margin-top: 6px;
+    }
+
+    button.submit {
+        width: 100%;
+        margin-top: 28px;
+        padding: 14px;
+        background: #d4af37;
+        border: 1px solid #d4af37;
+        color: #0d0d0d;
+        font-weight: 600;
+        font-size: 14px;
+        font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button.submit:hover:not(:disabled) { background: transparent; color: #d4af37; }
+    button.submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .error-msg {
+        margin-top: 16px;
+        font-size: 12.5px;
+        color: #e08a6a;
+        line-height: 1.6;
+        display: none;
+    }
+
+    .error-msg.visible { display: block; }
+
+    .footer-note {
+        text-align: center;
+        font-size: 11.5px;
+        color: #555;
+        margin-top: 24px;
+        line-height: 1.7;
+    }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+    <div class="brand">LEGAL <span>SATHI</span></div>
+    <div class="subtitle">Sign in to access your case history</div>
+
+    <div class="card">
+        <div class="tabs">
+            <div class="tab active" id="tabLogin" onclick="switchTab('login')">Log In</div>
+            <div class="tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form class="form active" id="loginForm" onsubmit="handleLogin(event)">
+            <label>Email or Phone Number</label>
+            <input type="text" id="loginIdentifier" placeholder="you@example.com or 9876543210" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+            <button type="submit" class="submit" id="loginBtn">Log In</button>
+            <div class="error-msg" id="loginError"></div>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form class="form" id="signupForm" onsubmit="handleSignup(event)">
+            <label>Email</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="signupPhone" placeholder="9876543210" required>
+
+            <label>Password</label>
+            <input type="password" id="signupPassword" placeholder="At least 6 characters" required>
+            <div class="hint">Used to secure your account and case history.</div>
+
+            <button type="submit" class="submit" id="signupBtn">Create Account</button>
+            <div class="error-msg" id="signupError"></div>
+        </form>
+    </div>
+
+    <p class="footer-note">Your case history is private to your account and stored only on this app's server.</p>
+</div>
+
+<script src="common.js"></script>
+<script>
+// If already logged in, skip straight to the main page.
+if (getToken()) {
+    window.location.href = "index.html";
+}
+
+function switchTab(which) {
+    document.getElementById("tabLogin").classList.toggle("active", which === "login");
+    document.getElementById("tabSignup").classList.toggle("active", which === "signup");
+    document.getElementById("loginForm").classList.toggle("active", which === "login");
+    document.getElementById("signupForm").classList.toggle("active", which === "signup");
+    document.getElementById("loginError").classList.remove("visible");
+    document.getElementById("signupError").classList.remove("visible");
+}
+
+async function handleLogin(e) {
+    e.preventDefault();
+    const identifier = document.getElementById("loginIdentifier").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const btn = document.getElementById("loginBtn");
+    const errorBox = document.getElementById("loginError");
+
+    errorBox.classList.remove("visible");
+    btn.disabled = true;
+    btn.textContent = "Logging in...";
+
+    try {
+        const res = await fetch(API_BASE + "/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ identifier, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+            throw new Error(data.detail || "Login failed.");
+        }
+
+        saveSession(data.token, data.email, data.phone);
+        window.location.href = "index.html";
+
+    } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.add("visible");
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Log In";
+    }
+}
+
+async function handleSignup(e) {
+    e.preventDefault();
+    const email = document.getElementById("signupEmail").value.trim();
+    const phone = document.getElementById("signupPhone").value.trim();
+    const password = document.getElementById("signupPassword").value;
+    const btn = document.getElementById("signupBtn");
+    const errorBox = document.getElementById("signupError");
+
+    errorBox.classList.remove("visible");
+    btn.disabled = true;
+    btn.textContent = "Creating account...";
+
+    try {
+        const res = await fetch(API_BASE + "/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, phone, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+            const detail = data.detail;
+            const message = Array.isArray(detail)
+                ? detail.map(d => d.msg).join(" ")
+                : (detail || "Sign up failed.");
+            throw new Error(message);
+        }
+
+        saveSession(data.token, data.email, data.phone);
+        window.location.href = "index.html";
+
+    } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.add("visible");
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+    }
+}
+</script>
+
+</body>
+</html>

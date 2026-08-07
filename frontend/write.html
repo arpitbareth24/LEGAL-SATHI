@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Describe Your Case — Legal Sathi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        background: #0d0d0d;
+        color: #eee;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    main {
+        flex: 1;
+        max-width: 820px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 50px 30px 60px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .lead {
+        font-family: 'Playfair Display', serif;
+        font-size: 30px;
+        font-weight: 600;
+        color: #f4f1ea;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+
+    .lead span { color: #d4af37; }
+
+    .sub {
+        font-size: 14px;
+        color: #888;
+        margin-bottom: 28px;
+        line-height: 1.6;
+    }
+
+    /* Mode tabs: write text vs upload document */
+    .mode-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .mode-tab {
+        padding: 10px 22px;
+        border: 1px solid #333;
+        border-radius: 4px;
+        background: transparent;
+        color: #999;
+        font-size: 13.5px;
+        font-family: 'Poppins', sans-serif;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .mode-tab.active {
+        border-color: #d4af37;
+        color: #d4af37;
+        background: rgba(212,175,55,0.08);
+    }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; }
+
+    textarea {
+        width: 100%;
+        min-height: 300px;
+        padding: 26px;
+        border: 1px solid #333;
+        outline: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        background: #141414;
+        color: #eee;
+        resize: vertical;
+        line-height: 1.7;
+        transition: border-color 0.25s;
+    }
+
+    textarea::placeholder { color: #666; }
+    textarea:focus { border-color: #d4af37; }
+
+    /* Document upload dropzone */
+    .dropzone {
+        border: 2px dashed #333;
+        border-radius: 6px;
+        padding: 50px 24px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.2s;
+        background: #131313;
+    }
+
+    .dropzone.dragover {
+        border-color: #d4af37;
+        background: rgba(212,175,55,0.06);
+    }
+
+    .dropzone-icon {
+        font-size: 34px;
+        margin-bottom: 14px;
+        color: #d4af37;
+    }
+
+    .dropzone-text {
+        font-size: 14.5px;
+        color: #ccc;
+        margin-bottom: 6px;
+    }
+
+    .dropzone-hint {
+        font-size: 12px;
+        color: #666;
+    }
+
+    .file-input-hidden {
+        display: none;
+    }
+
+    .selected-file {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+        padding: 14px 18px;
+        background: #161616;
+        border: 1px solid #2a2a2a;
+        border-radius: 4px;
+    }
+
+    .selected-file.visible { display: flex; }
+
+    .selected-file-name {
+        font-size: 13.5px;
+        color: #eee;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-right: 12px;
+    }
+
+    .remove-file-btn {
+        background: transparent;
+        border: none;
+        color: #888;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 4px 10px;
+        margin: 0;
+    }
+
+    .remove-file-btn:hover { color: #d97757; background: transparent; }
+
+    /* Provider selector */
+    .provider-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 24px;
+        margin-bottom: 6px;
+    }
+
+    .provider-label {
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #777;
+    }
+
+    .provider-options {
+        display: flex;
+        border: 1px solid #333;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .provider-option {
+        padding: 8px 16px;
+        font-size: 12.5px;
+        color: #999;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        font-family: 'Poppins', sans-serif;
+        transition: 0.2s;
+    }
+
+    .provider-option.active {
+        background: #d4af37;
+        color: #0d0d0d;
+        font-weight: 600;
+    }
+
+    .provider-note {
+        font-size: 11.5px;
+        color: #666;
+        margin-top: 6px;
+    }
+
+    .bottom-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 26px;
+    }
+
+    .error-text {
+        font-size: 13px;
+        color: #d97757;
+    }
+
+    button.primary {
+        padding: 16px 42px;
+        background: #d4af37;
+        border: 1px solid #d4af37;
+        color: #0d0d0d;
+        font-weight: 600;
+        font-size: 15px;
+        font-family: 'Poppins', sans-serif;
+        border-radius: 3px;
+        cursor: pointer;
+        transition: 0.25s;
+        margin-left: auto;
+    }
+
+    button.primary:hover:not(:disabled) {
+        background: transparent;
+        color: #d4af37;
+    }
+
+    button.primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(13,13,13,0.94);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 50;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .overlay.active { display: flex; }
+
+    .spinner {
+        width: 42px;
+        height: 42px;
+        border: 3px solid #2a2a2a;
+        border-top-color: #d4af37;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+        margin-bottom: 24px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .overlay-text {
+        font-size: 15px;
+        color: #ccc;
+        margin-bottom: 8px;
+    }
+
+    .overlay-sub {
+        font-size: 13px;
+        color: #777;
+        max-width: 360px;
+    }
+
+    @media (max-width: 700px) {
+        main { padding: 40px 20px 50px; }
+        .lead { font-size: 22px; }
+        button.primary { width: 100%; }
+        .dropzone { padding: 34px 16px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="ls-topbar" id="lsTopbar"></div>
+
+<main>
+    <div class="lead" data-i18n-html="write_lead">Write your <span>case scenario</span> to get the relevant information about its laws</div>
+    <p class="sub" data-i18n="write_sub">Be as specific as you can — what happened, who was involved, and when — so the analysis is grounded in the right sections of law.</p>
+
+    <div class="mode-tabs">
+        <button class="mode-tab active" id="tabWrite" onclick="switchMode('write')" data-i18n="mode_write">Write Case</button>
+        <button class="mode-tab" id="tabUpload" onclick="switchMode('upload')" data-i18n="mode_upload">Upload Document</button>
+    </div>
+
+    <!-- WRITE MODE -->
+    <div class="mode-panel active" id="panelWrite">
+        <textarea id="case" data-i18n-placeholder="write_placeholder" placeholder="e.g. My landlord is refusing to return my security deposit two months after I vacated the flat, even though there was no damage and I gave proper notice..."></textarea>
+    </div>
+
+    <!-- UPLOAD MODE -->
+    <div class="mode-panel" id="panelUpload">
+        <div class="dropzone" id="dropzone">
+            <div class="dropzone-icon">⇪</div>
+            <div class="dropzone-text" data-i18n="dropzone_text">Click to choose a file, or drag and drop it here</div>
+            <div class="dropzone-hint" data-i18n="dropzone_hint">Supports PDF, DOCX, TXT, JPG, PNG — including scanned documents with no selectable text</div>
+        </div>
+        <input type="file" id="fileInput" class="file-input-hidden" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp">
+
+        <div class="selected-file" id="selectedFile">
+            <span class="selected-file-name" id="selectedFileName"></span>
+            <button class="remove-file-btn" onclick="clearFile()" data-i18n="remove_file">Remove</button>
+        </div>
+    </div>
+
+    <div class="provider-row">
+        <span class="provider-label" data-i18n="provider_label">AI Engine</span>
+        <div class="provider-options">
+            <button class="provider-option active" id="providerGemini">Gemini</button>
+        </div>
+    </div>
+    <div class="provider-note" id="providerNote" data-i18n="provider_note_gemini">Powered by Google Gemini.</div>
+
+    <div class="bottom-bar">
+        <span class="error-text" id="errorText"></span>
+        <button class="primary" id="analyzeBtn" onclick="submitCurrentMode()" data-i18n="btn_analyze">Analyze</button>
+    </div>
+</main>
+
+<div class="overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="overlay-text" id="overlayText" data-i18n="overlay_text">Analyzing your case...</div>
+    <div class="overlay-sub" id="overlaySub" data-i18n="overlay_sub">This can take a little while. Please don't close this tab.</div>
+</div>
+
+<script src="common.js"></script>
+<script>
+if (requireAuth()) {
+    renderTopBar("lsTopbar");
+    applyTranslations();
+    applyHtmlTranslations();
+}
+
+let currentMode = "write";
+const currentProvider = "gemini";
+let selectedFile = null;
+
+function switchMode(mode) {
+    currentMode = mode;
+    document.getElementById("tabWrite").classList.toggle("active", mode === "write");
+    document.getElementById("tabUpload").classList.toggle("active", mode === "upload");
+    document.getElementById("panelWrite").classList.toggle("active", mode === "write");
+    document.getElementById("panelUpload").classList.toggle("active", mode === "upload");
+    document.getElementById("errorText").textContent = "";
+}
+
+// ---- Dropzone wiring ----
+const dropzone = document.getElementById("dropzone");
+const fileInput = document.getElementById("fileInput");
+
+dropzone.addEventListener("click", () => fileInput.click());
+
+dropzone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropzone.classList.add("dragover");
+});
+
+dropzone.addEventListener("dragleave", () => {
+    dropzone.classList.remove("dragover");
+});
+
+dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+    if (e.dataTransfer.files.length) {
+        setFile(e.dataTransfer.files[0]);
+    }
+});
+
+fileInput.addEventListener("change", () => {
+    if (fileInput.files.length) {
+        setFile(fileInput.files[0]);
+    }
+});
+
+function setFile(file) {
+    selectedFile = file;
+    document.getElementById("selectedFileName").textContent = file.name;
+    document.getElementById("selectedFile").classList.add("visible");
+}
+
+function clearFile() {
+    selectedFile = null;
+    fileInput.value = "";
+    document.getElementById("selectedFile").classList.remove("visible");
+}
+
+function submitCurrentMode() {
+    if (currentMode === "write") {
+        submitCase();
+    } else {
+        submitDocument();
+    }
+}
+
+async function submitCase() {
+    const caseText = document.getElementById("case").value.trim();
+    const errorText = document.getElementById("errorText");
+    const overlay = document.getElementById("loadingOverlay");
+    const btn = document.getElementById("analyzeBtn");
+
+    errorText.textContent = "";
+
+    if (!caseText) {
+        errorText.textContent = t("error_empty_case");
+        return;
+    }
+
+    btn.disabled = true;
+    overlay.classList.add("active");
+
+    try {
+        const res = await authFetch("/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ case: caseText, language: getLang(), provider: currentProvider })
+        });
+
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.detail || `Server responded with status ${res.status}`);
+        }
+
+        const data = await res.json();
+
+        sessionStorage.setItem("legalSathiCaseText", caseText);
+        sessionStorage.setItem("legalSathiResult", JSON.stringify(data.result));
+
+        window.location.href = "results.html";
+
+    } catch (error) {
+        overlay.classList.remove("active");
+        btn.disabled = false;
+        errorText.textContent = t("error_backend") + " (" + error.message + ")";
+    }
+}
+
+async function submitDocument() {
+    const errorText = document.getElementById("errorText");
+    const overlay = document.getElementById("loadingOverlay");
+    const btn = document.getElementById("analyzeBtn");
+
+    errorText.textContent = "";
+
+    if (!selectedFile) {
+        errorText.textContent = t("error_no_file");
+        return;
+    }
+
+    btn.disabled = true;
+    overlay.classList.add("active");
+    document.getElementById("overlayText").textContent = t("overlay_text_document");
+
+    const formData = new FormData();
+    formData.append("file", selectedFile);
+    formData.append("language", getLang());
+    formData.append("provider", currentProvider);
+
+    try {
+        const res = await authFetch("/analyze-document", {
+            method: "POST",
+            body: formData
+        });
+
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.detail || `Server responded with status ${res.status}`);
+        }
+
+        const data = await res.json();
+
+        sessionStorage.setItem("legalSathiCaseText", data.extracted_text || selectedFile.name);
+        sessionStorage.setItem("legalSathiResult", JSON.stringify(data.result));
+
+        window.location.href = "results.html";
+
+    } catch (error) {
+        overlay.classList.remove("active");
+        btn.disabled = false;
+        errorText.textContent = t("error_backend") + " (" + error.message + ")";
+    }
+}
+
+document.getElementById("case").addEventListener("keydown", function(e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+        submitCurrentMode();
+    }
+});
+</script>
+
+</body>
+</html>
